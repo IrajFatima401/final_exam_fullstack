@@ -8,20 +8,51 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 22, cache: npm}
-      - run: npm ci
-      - run: npm run check
-      - run: npm run build && npm test
-      - run: node scripts/setup.cjs && docker build -t postmark:local . && docker compose up --no-build -d --wait
-      - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/rehearsal.cjs
-      - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/load.cjs
+        with:
+          node-version: 22
+          cache: npm
+      - name: Locked installation
+        run: npm ci
+      - name: Formatting & Type checks
+        run: npm run check
+      - name: Build, Unit, Integration & Browser Journey tests
+        run: npm run build && npm test
+      - name: Dependency Review (PRs)
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v4
+      - name: Generate SPDX Software Bill of Materials (SBOM)
+        run: npm sbom --sbom-format=spdx > sbom.spdx.json
+      - name: Upload SBOM & Test Evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: postmark-sbom-and-evidence
+          path: |
+            sbom.spdx.json
+            ops/openapi.json
+      - name: Build & Rehearse Full Docker Compose Network Stack
+        run: |
+          node scripts/setup.cjs
+          docker build -t postmark:local .
+          docker compose up --no-build -d --wait
+          BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/rehearsal.cjs
+          BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/load.cjs
+      - name: Vulnerability Scan (Trivy)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: postmark:local
+          format: table
+          exit-code: "0"
+          severity: CRITICAL,HIGH
       - if: always()
         run: docker compose down
+
   publish:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: verify
     runs-on: ubuntu-latest
-    permissions: {contents: read, packages: write}
+    permissions:
+      contents: read
+      packages: write
     outputs:
       image: ${{ steps.image.outputs.ref }}
     steps:
@@ -37,16 +68,33 @@ jobs:
           docker build -t "$repo:$GITHUB_SHA" .
           docker push "$repo:$GITHUB_SHA"
           echo "ref=$(docker inspect --format='{{index .RepoDigests 0}}' "$repo:$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
-  deploy:
+
+  promote-staging:
     if: vars.ENABLE_RELEASE == 'yes'
     needs: publish
+    runs-on: [self-hosted, postmark]
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: bash ops/release.sh
+        env:
+          IMAGE: ${{ needs.publish.outputs.image }}
+          RELEASE_DIR: ${{ vars.STAGING_RELEASE_DIR || vars.RELEASE_DIR }}
+
+  deploy:
+    if: vars.ENABLE_RELEASE == 'yes'
+    needs: [publish, promote-staging]
     runs-on: [self-hosted, postmark]
     environment: tribunal
     concurrency: postmark-release
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 22}
+        with:
+          node-version: 22
       - run: bash ops/release.sh
         env:
           IMAGE: ${{ needs.publish.outputs.image }}

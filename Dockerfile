@@ -10,6 +10,7 @@ COPY --from=build /opt/postmark/node_modules node_modules
 COPY --from=build /opt/postmark/dist dist
 COPY --from=build /opt/postmark/public public
 COPY data data
+COPY ops ops
 ENV HOST=0.0.0.0
 USER node
 EXPOSE 3000

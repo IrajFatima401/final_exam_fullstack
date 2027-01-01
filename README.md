@@ -1,94 +1,99 @@
-# POSTMARK | The Letter Nobody Wrote
+# POSTMARK | The Letter Nobody Wrote — Office of Tomorrow
 
-CS-301L · Individual practical examination
+**CS-301L · Full Stack Web Development Lab Final Examination · Roll No: `241900`**  
+**Repository:** https://github.com/IrajFatima401/final_exam_fullstack.git
 
-The paper defines the postal laws. The offices, procedures and letters are fictional. Retain this directory, including .github, as the first revision of a private repository.
+See [`Postmark_Explanation_Report_241900.pdf`](./Postmark_Explanation_Report_241900.pdf) for the executive exam explanation PDF, [`docs/REQUIREMENTS_AUDIT.md`](./docs/REQUIREMENTS_AUDIT.md) for the full rubric audit & ambiguity resolutions, [`docs/ENGINEERING_RECORD.md`](./docs/ENGINEERING_RECORD.md) for the Agile board, 3 ADRs, processing diagrams, and failure timelines, and [`MANIFEST.json`](./MANIFEST.json) for all evidence file locations.
 
-## First launch
+---
 
-Use Node.js 22.12 or later in the 22 series, or Node.js 24 with npm. Open a terminal in this directory.
+## 1. Local Launch Path (Zero External Cloud/Daemon Credentials Required)
 
-    npm ci
-    npm run check
-    npm run build
-    npm test
-    npm start
+Requires **Node.js 22.12+** (or Node.js 24/26) with `npm`.
 
-Visit http://127.0.0.1:3000/ and open three separate browser profiles. Use the same hearing identifier in each profile. Choose one to forty lowercase letters, digits or hyphens.
+```bash
+npm ci
+npm run check
+npm run build
+npm test
+npm start
+```
 
-| Desk | Local password | Responsibility |
+Open `http://127.0.0.1:3000/` across three separate browser profiles (`clerk`, `inspector`, `judge`) using the same hearing identifier (`1–40` lowercase letters, digits, or hyphens):
+
+| Desk | Local Passphrase | Authorised Transitions |
 |---|---|---|
-| clerk | clerk-local | Opening and deliveries |
-| inspector | inspector-local | Transcript review |
-| judge | judge-local | Publication |
+| `clerk` | `clerk-local` | `open` (`Closed -> Active` at `v1`), `deliver` (`Active -> Active`) |
+| `inspector` | `inspector-local` | `seal` (`Active -> Sealed` on terminal or trace cycle repeat), Margin OR-Set notes |
+| `judge` | `judge-local` | `publish` (`Sealed -> Published`, optional adverse finding), Split Docket & Rulings |
 
-Use this single-process SQL.js profile on a private computer. It writes postmark.sqlite locally. The network profile below uses generated credentials, a separate database and the printing press. Use one charter per working database.
+### Reproduce Compulsory Hearings, Ferry Partition, Checker & Appeal Locally
 
-## Hearing records
+With `npm start` running in Terminal 1, run in Terminal 2:
 
-While the service is running, open a second terminal in this directory. Use a fresh hearing identifier on every run.
+```bash
+# 1. Compulsory Hearing 1 (Paper Quay + morning.json) & Historical Replay
+node scripts/field.cjs data/morning.json harbour
+node scripts/replay.cjs exports/harbour.json 2
+node scripts/replay.cjs exports/harbour.json
+node scripts/reconcile.cjs harbour
 
-    npm run smoke
-    node scripts/field.cjs data/morning.json harbour
-    node scripts/replay.cjs exports/harbour.json 2
-    node scripts/replay.cjs exports/harbour.json
-    node scripts/ferry.cjs dock-east east
-    node scripts/ferry.cjs dock-west west
-    npm run load
+# 2. Disconnected Ferry OR-Set Reconnection in Both Orders
+node scripts/ferry.cjs dock-east east
+node scripts/ferry.cjs dock-west west
 
-The field client signs in each desk and writes the accepted journal to exports. The optional integer in replay selects a decision version. The ferry client submits a pair of annotation operations. Import ops/Postmark.postman_collection.json into Postman and set base, role, password and hearing in the collection. Use Sign in after changing desks.
+# 3. Charter CLI Interpreter, Captain's Test, Printer's Petition & Independent Checker
+node scripts/ruling.cjs data/quay.json summary
+node scripts/ruling.cjs data/quay.json captain
+node scripts/ruling.cjs data/quay.json pouch
+node scripts/ruling.cjs data/quay.json claim 10000010 > exports/claim-quay.json
+node scripts/independent-checker.cjs --charter data/quay.json --claim exports/claim-quay.json
 
-## Second charter
+# 4. Backup & Empty-Database Restore + Independent Journal Replay (Exhibit C1)
+node scripts/backup-restore.cjs postmark.sqlite exports/restored.sqlite
 
-Stop the local server. Set CHARTER_FILE to data/mirror.json and DB_FILE to mirror.sqlite. In Bash run
+# 5. Examiner Appeal Prediction & Sanitized Appeal Bundle (Part D)
+node scripts/appeal-bundle.cjs appeal-demo
 
-    CHARTER_FILE=data/mirror.json DB_FILE=mirror.sqlite npm start
+# 6. Seeded 1,300-Request Benchmark (24 Clients, Healthy vs Blackout) & 10,200-Row Query Plan
+node scripts/benchmark.cjs
+```
 
-In PowerShell run
+### Compulsory Hearing 2 (`data/mirror.json` + `data/evening.json` in Separate Database)
 
-    $env:CHARTER_FILE="data/mirror.json"
-    $env:DB_FILE="mirror.sqlite"
-    npm start
+In PowerShell:
+```powershell
+$env:CHARTER_FILE="data/mirror.json"
+$env:DB_FILE="mirror.sqlite"
+npm start
+```
+In a second PowerShell terminal:
+```powershell
+$env:CHARTER_FILE="data/mirror.json"
+node scripts/field.cjs data/evening.json dusk
+node scripts/replay.cjs exports/dusk.json
+```
 
-In the second terminal use export CHARTER_FILE=data/mirror.json in Bash or $env:CHARTER_FILE="data/mirror.json" in PowerShell before these commands.
+---
 
-    node scripts/field.cjs data/evening.json dusk
-    node scripts/replay.cjs exports/dusk.json
+## 2. Network Deployment Path (NGINX + 2 Stateless Replicas + PostgreSQL 17 + Redis 7 + 2 Press Workers + Prometheus + Grafana)
 
-Return to fresh shells to restore the default charter. The smoke client uses the morning rehearsal.
+Requires Docker with Compose v2:
 
-## Laboratory
+```bash
+node scripts/setup.cjs
+docker build -t postmark:local .
+docker compose up --no-build -d --wait
+docker compose ps
+```
 
-These commands use the built server modules and can run without an HTTP service. Letters follow the order of the selected JSON document. Commands write JSON to standard output.
+- **Public Tribunal Console (NGINX Load Balancer):** `http://127.0.0.1:8080/`
+- **Grafana Provisioned Dashboard (`admin` / `GRAFANA_PASSWORD` from `.env`):** `http://127.0.0.1:3100/`
+- **Prometheus & Alert Rules (`ops/alerts.yml`):** `http://127.0.0.1:9090/`
+- **PostgreSQL 17 (`db`) & Redis 7 (`cache`):** Private internal Docker network ports only.
 
-    node scripts/ruling.cjs data/quay.json rules
-    node scripts/ruling.cjs data/quay.json word 00000000
-    node scripts/ruling.cjs data/mirror.json summary
-    node scripts/ruling.cjs data/quay.json graph A C
-    node scripts/ruling.cjs data/quay.json plan
-
-The src directory contains the interpreter, ledger, API and press. The web directory holds the React desk. Rebuild after editing source. The PostgreSQL schema, monitoring files and release script are in ops. Keep private credentials outside version control.
-
-## Network deployment in the lab
-
-Use Docker with Compose v2. In a fresh working copy run these commands.
-
-    node scripts/setup.cjs
-    docker build -t postmark:local .
-    docker compose up --no-build -d --wait
-    docker compose ps
-
-Setup generates an untracked .env file once. Use its role passwords for the network profile. The NGINX address is http://127.0.0.1:8080/. The two services use PostgreSQL and Redis. Open Grafana at http://127.0.0.1:3100/ using admin and GRAFANA_PASSWORD. Open the Postmark dashboard. Prometheus runs at http://127.0.0.1:9090/. PostgreSQL runs ops/schema.sql when its named volume is first created. Stop the stack with docker compose down to retain the database.
-
-Set BASE_URL to http://127.0.0.1:8080 using export BASE_URL=http://127.0.0.1:8080 in bash or $env:BASE_URL="http://127.0.0.1:8080" in PowerShell. Run network clients as follows.
-
-    node --env-file=.env scripts/rehearsal.cjs
-    node --env-file=.env scripts/field.cjs
-    node --env-file=.env scripts/load.cjs
-
-## Release environment
-
-Retain .github when importing the repository. GitHub Actions uses GHCR on main. Use a private repository with package publishing permission. Configure the tribunal environment with approvals and an isolated trusted Linux runner labelled postmark with Docker Compose, curl and registry pull access. RELEASE_DIR points to a private directory outside the checkout with a separately generated .env. Set ENABLE_RELEASE to yes only on the intended repository. The script uses the postmark Compose project and the local ports above.
-
-Use an isolated lab environment. Exclude private credentials, access tokens, development databases and dependency folders from submissions.
-
+Run network verification clients against NGINX (`http://127.0.0.1:8080`):
+```bash
+BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/rehearsal.cjs
+BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/load.cjs
+```

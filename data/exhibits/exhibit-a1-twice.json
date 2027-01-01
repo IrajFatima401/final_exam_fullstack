@@ -1,0 +1,18 @@
+{
+  "title": "Exhibit A1 — A Law Written Twice",
+  "letters": ["BELL", "INK", "PRESS", "SEAL", "VOID", "WRIT"],
+  "rules": [
+    "R1: BELL <- TRUE",
+    "R2: WRIT <- BELL",
+    "R3: SEAL <- WRIT & !VOID",
+    "R4: SEAL <- INK & BELL",
+    "R5: PRESS <- SEAL"
+  ],
+  "starts": [[], ["INK"]],
+  "required": ["PRESS", "SEAL"],
+  "forbidden": ["VOID"],
+  "alarm": ["VOID", "PRESS"],
+  "permits": [
+    { "id": "P1", "cost": 1, "add": "INK" }
+  ]
+}

@@ -1,0 +1,317 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+5 0 obj
+<< /Length 6110 >>
+stream
+BT
+/F2 16 Tf
+1 0 0 1 48 755 Tm
+(POSTMARK: The Letter Nobody Wrote - Final Exam Engineering Report) Tj
+/F2 10.5 Tf
+1 0 0 1 48 733 Tm
+(Air University | CS-301L Full Stack Web Development Lab | Section 5B | Roll No: 241900) Tj
+/F1 10 Tf
+1 0 0 1 48 715 Tm
+(Repository: https://github.com/IrajFatima401/final_exam_fullstack.git) Tj
+/F2 12 Tf
+1 0 0 1 48 700 Tm
+(1. Executive Summary & Problem Resolution) Tj
+/F1 9.8 Tf
+1 0 0 1 48 682 Tm
+(This release builds the Office of Tomorrow on top of the supplied Postmark baseline,) Tj
+/F1 9.8 Tf
+1 0 0 1 48 668.7 Tm
+(implementing all four connected parts \(Part A: 40m, Part B: 35m, Part C: 45m, Part D: 30m =) Tj
+/F1 9.8 Tf
+1 0 0 1 48 655.4000000000001 Tm
+(150 Marks\). The system formally separates logical consistency \(fixed registers where requested) Tj
+/F1 9.8 Tf
+1 0 0 1 48 642.1000000000001 Tm
+(== present\) from grounded authorship \(Gelfond-Lifschitz positive derivation from empty mail\),) Tj
+/F1 9.8 Tf
+1 0 0 1 48 628.8000000000002 Tm
+(explaining how COPY and WRIT in Paper Quay sustain a fixed register \(11101101\) without any) Tj
+/F1 9.8 Tf
+1 0 0 1 48 615.5000000000002 Tm
+(author, how an asynchronous delivery of VOID or ACK/NOTICE creates unreachable goals or) Tj
+/F1 9.8 Tf
+1 0 0 1 48 602.2000000000003 Tm
+(infinite cycles, and how optimal permits guarantee closure even under single-permit courier) Tj
+/F1 9.8 Tf
+1 0 0 1 48 588.9000000000003 Tm
+(loss.) Tj
+/F2 12 Tf
+1 0 0 1 48 572.1000000000004 Tm
+(2. Part A - The Law of Correspondence \(Interpreter, Authorship & Synthesis\)) Tj
+/F1 9.8 Tf
+1 0 0 1 48 554.1000000000004 Tm
+(- Isomorphic Pure Interpreter \(src/interpreter.ts\): Validates 2-12 uppercase letters) Tj
+/F1 9.8 Tf
+1 0 0 1 48 540.8000000000004 Tm
+(\(reserving TRUE\), 0-24 unique rules \(1-4 literals or unconditional TRUE\), 1-4 distinct) Tj
+/F1 9.8 Tf
+1 0 0 1 48 527.5000000000005 Tm
+(starting registers, disjoint required/forbidden sets, nonempty alarm, and 0-8 permits \(cost) Tj
+/F1 9.8 Tf
+1 0 0 1 48 514.2000000000005 Tm
+(1-9\). Emits 1-based ruleNumber and character column diagnostics. Exports sorted canonical) Tj
+/F1 9.8 Tf
+1 0 0 1 48 500.9000000000005 Tm
+(charters with verified 2^n round-trip equivalence and Tarjan Strongly Connected Components) Tj
+/F1 9.8 Tf
+1 0 0 1 48 487.6000000000005 Tm
+(\(including self-referential singletons\).) Tj
+/F1 9.8 Tf
+1 0 0 1 48 470.80000000000047 Tm
+(- Captain's Test & Printer's Petition: Enumerates all physical fixed words sorted 0-before-1,) Tj
+/F1 9.8 Tf
+1 0 0 1 48 457.50000000000045 Tm
+(settles negative literals against S, derives positive layers from empty mail, and classifies) Tj
+/F1 9.8 Tf
+1 0 0 1 48 444.20000000000044 Tm
+(No fixed register, Fixed but ungrounded, Unique grounded, or Multiple grounded \(guarding empty) Tj
+/F1 9.8 Tf
+1 0 0 1 48 430.90000000000043 Tm
+(grounded families against vacuous universal claims\). Computes minimum-cardinality rule) Tj
+/F1 9.8 Tf
+1 0 0 1 48 417.6000000000004 Tm
+(supports \(counting shared DAG rules once, ASCII tie-break\) and smallest nonempty unfounded) Tj
+/F1 9.8 Tf
+1 0 0 1 48 404.3000000000004 Tm
+(sets U.) Tj
+/F1 9.8 Tf
+1 0 0 1 48 387.5000000000004 Tm
+(- Standalone Independent Reader \(scripts/independent-checker.cjs\): Runs in a separate Node) Tj
+/F1 9.8 Tf
+1 0 0 1 48 374.2000000000004 Tm
+(process with zero imports from src/ or dist/, verifying SHA-256 charter revision hashes,) Tj
+/F1 9.8 Tf
+1 0 0 1 48 360.9000000000004 Tm
+(minimum supports, derivation rounds, and unfounded sets while pinpointing) Tj
+/F1 9.8 Tf
+1 0 0 1 48 347.60000000000036 Tm
+(firstRejectedLocation on tampered claims.) Tj
+/F1 9.8 Tf
+1 0 0 1 48 330.80000000000035 Tm
+(- Sorting Machine & Mayor's Sealed Pouch: Replaces the baseline's unsound BFS cycle heuristic) Tj
+/F1 9.8 Tf
+1 0 0 1 48 317.50000000000034 Tm
+(with exact reverse-topological Kahn elimination, exporting termination ranks on passing graphs) Tj
+/F1 9.8 Tf
+1 0 0 1 48 304.20000000000033 Tm
+(and shortest breach, unacceptable-terminal, and cycle witnesses on failing graphs. Selects) Tj
+/F1 9.8 Tf
+1 0 0 1 48 290.9000000000003 Tm
+(optimal permits surviving single-permit courier loss across ALL starts, memoizing distinct) Tj
+/F1 9.8 Tf
+1 0 0 1 48 277.6000000000003 Tm
+(effective rule sets and exporting competitor bounds.) Tj
+/F2 12 Tf
+1 0 0 1 48 260.8000000000003 Tm
+(3. Part B - The Public Hearing & Disconnected Desks \(React, Redux, OR-Set & SSE\)) Tj
+/F1 9.8 Tf
+1 0 0 1 48 242.8000000000003 Tm
+(- Three-Desk Routed Console \(web/main.jsx, web/store.js\): React 19 + Redux Toolkit + React) Tj
+/F1 9.8 Tf
+1 0 0 1 48 229.50000000000028 Tm
+(Router v7 across /desk, /editor, /laboratory, /margins, /split-docket, /journal, and /appeal.) Tj
+/F1 9.8 Tf
+1 0 0 1 48 216.20000000000027 Tm
+(Deep-link URLs restore hearing, historical decision version \(?at=\), selected letter, and) Tj
+/F1 9.8 Tf
+1 0 0 1 48 202.90000000000026 Tm
+(rehearsal forks without granting desk authority. Responsive across 390px \(clerk handheld\) and) Tj
+/F1 9.8 Tf
+1 0 0 1 48 189.60000000000025 Tm
+(1366px \(judge Split Docket\), with keyboard-operable SVG + HTML equivalence tables,) Tj
+/F1 9.8 Tf
+1 0 0 1 48 176.30000000000024 Tm
+(step-by-step animation, prefers-reduced-motion support, non-color indicators, and printable) Tj
+/F1 9.8 Tf
+1 0 0 1 48 163.00000000000023 Tm
+(<=150-word judicial rulings.) Tj
+/F1 9.8 Tf
+1 0 0 1 48 146.20000000000022 Tm
+(- Observed-Remove Set CRDT & Ferry Offline Durability \(src/mail.ts, web/queue.js,) Tj
+/F1 9.8 Tf
+1 0 0 1 48 132.9000000000002 Tm
+(web/public/sw.js\): Scopes label identity to \(hearing, version, trimmedText\), merges) Tj
+/F1 9.8 Tf
+1 0 0 1 48 119.60000000000021 Tm
+(\(AddRecords U, RemovedTags U\) without device clocks, handles remove-before-add out-of-order) Tj
+/F1 9.8 Tf
+1 0 0 1 48 106.30000000000021 Tm
+(delivery, isolates unsent/acknowledged/rejected queues per authenticated role in IndexedDB,) Tj
+/F1 9.8 Tf
+1 0 0 1 48 93.00000000000021 Tm
+(caches the SPA shell via Service Worker, and verifies commutativity, associativity, and) Tj
+/F1 8.5 Tf
+1 0 0 1 48 28 Tm
+(POSTMARK: The Letter Nobody Wrote | CS-301L Final Exam Report | Roll No: 241900 | Page 1 of 2) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5200 >>
+stream
+BT
+/F1 9.8 Tf
+1 0 0 1 48 755 Tm
+(idempotence over a 56-operation 3-replica seeded experiment.) Tj
+/F1 9.8 Tf
+1 0 0 1 48 738.2 Tm
+(- Live SSE Stream & Web Worker Cancellation: Streams monotonic decisions via) Tj
+/F1 9.8 Tf
+1 0 0 1 48 724.9000000000001 Tm
+(/api/hearing/:id/feed?after=, deduplicates repeats, backfills missing intervals on replica) Tj
+/F1 9.8 Tf
+1 0 0 1 48 711.6000000000001 Tm
+(failover \(Exhibit B2\), guards against stale HTTP snapshot replies, and cancels superseded Web) Tj
+/F1 9.8 Tf
+1 0 0 1 48 698.3000000000002 Tm
+(Worker graph analyses \(web/graph.worker.js\).) Tj
+/F2 12 Tf
+1 0 0 1 48 681.5000000000002 Tm
+(4. Part C - The Postal Service, Printing Press & Blackout Operations) Tj
+/F1 9.8 Tf
+1 0 0 1 48 663.5000000000002 Tm
+(- Authority, Sessions & Single-Transaction Commits \(src/auth.service.ts, src/store.ts\):) Tj
+/F1 9.8 Tf
+1 0 0 1 48 650.2000000000003 Tm
+(Modular NestJS architecture with OpenAPI 3.1 contract \(ops/openapi.json\) and Postman) Tj
+/F1 9.8 Tf
+1 0 0 1 48 636.9000000000003 Tm
+(collection. Short-lived access JWTs + shared SessionEntity refresh rotation \(simultaneous) Tj
+/F1 9.8 Tf
+1 0 0 1 48 623.6000000000004 Tm
+(renewals allow strictly one winner\) + cross-replica sign-out revocation. Decisions acquire) Tj
+/F1 9.8 Tf
+1 0 0 1 48 610.3000000000004 Tm
+(pg_advisory_xact_lock + FOR UPDATE with 3000ms lock_timeout and atomically commit Hearing,) Tj
+/F1 9.8 Tf
+1 0 0 1 48 597.0000000000005 Tm
+(Decision, CommandReceipt \(canonical equality returning original receipt on lost-reply retries) Tj
+/F1 9.8 Tf
+1 0 0 1 48 583.7000000000005 Tm
+(even after later versions\), and Dispatch outbox rows.) Tj
+/F1 9.8 Tf
+1 0 0 1 48 566.9000000000005 Tm
+(- Printing Press Outbox, Recovery & Fenced Jobs \(src/press.service.ts, src/worker.ts\): Relay) Tj
+/F1 9.8 Tf
+1 0 0 1 48 553.6000000000006 Tm
+(publishes outbox rows to Redis Streams consumer group 'press' across press-1 and press-2) Tj
+/F1 9.8 Tf
+1 0 0 1 48 540.3000000000006 Tm
+(workers. Enforces UNIQUE\(hearing, version\) idempotency, XAUTOCLAIM recovery, poison-message) Tj
+/F1 9.8 Tf
+1 0 0 1 48 527.0000000000007 Tm
+(quarantine + controlled redrive, contiguous prefix reading desk \(highestStoredVersion,) Tj
+/F1 9.8 Tf
+1 0 0 1 48 513.7000000000007 Tm
+(highestContiguousVersion, oldestUnresolvedGap\), journal-only edition reconstruction, and) Tj
+/F1 9.8 Tf
+1 0 0 1 48 500.4000000000007 Tm
+(resumable PermitJob execution guarded by monotonic fencingToken SQL checks.) Tj
+/F1 9.8 Tf
+1 0 0 1 48 483.6000000000007 Tm
+(- Measured Experiment & 10,200-Row Query Plan \(scripts/benchmark.cjs\): Executed 100 warm-up) Tj
+/F1 9.8 Tf
+1 0 0 1 48 470.3000000000007 Tm
+(reads + 1,200 measured requests from 24 concurrent clients \(205 decisions, 120 exact retries,) Tj
+/F1 9.8 Tf
+1 0 0 1 48 457.0000000000007 Tm
+(120 pinned reads, 24 job submissions, 671 live reads, 60 deliberate conflicts\). Healthy) Tj
+/F1 9.8 Tf
+1 0 0 1 48 443.70000000000067 Tm
+(live-read p95 = 32.068 ms \(0% unexpected failures\); Blackout failover live-read p95 = 62.631) Tj
+/F1 9.8 Tf
+1 0 0 1 48 430.40000000000066 Tm
+(ms with 0 missing bulletins after worker catch-up \(380.92 ms\). Indexed 10,200 synthetic) Tj
+/F1 9.8 Tf
+1 0 0 1 48 417.10000000000065 Tm
+(journal rows resolve historical version seeks in 0.1417 ms via) Tj
+/F1 9.8 Tf
+1 0 0 1 48 403.80000000000064 Tm
+(idx_decision_hearing_version_seq.) Tj
+/F2 12 Tf
+1 0 0 1 48 387.0000000000006 Tm
+(5. Part D - The Appeal, Release Chain & Automated Verification) Tj
+/F1 9.8 Tf
+1 0 0 1 48 369.0000000000006 Tm
+(- Live Appeal & Minimal Counterexample Synthesis \(src/appeal.service.ts\): Freezes immutable) Tj
+/F1 9.8 Tf
+1 0 0 1 48 355.7000000000006 Tm
+(predictions prior to running modified <=6-letter charters, pinpoints the first diverging) Tj
+/F1 9.8 Tf
+1 0 0 1 48 342.4000000000006 Tm
+(register/rule/cost or invariance proof, constructs provably minimal counterexample charters) Tj
+/F1 9.8 Tf
+1 0 0 1 48 329.1000000000006 Tm
+(within <=4 letters and <=4 rules \(e.g. 2 letters, 2 rules, 3 literals refuting) Tj
+/F1 9.8 Tf
+1 0 0 1 48 315.8000000000006 Tm
+(priority-termination sufficiency\), supports immune permits, and exports credential-redacted) Tj
+/F1 9.8 Tf
+1 0 0 1 48 302.50000000000057 Tm
+(Examiner Appeal Bundles.) Tj
+/F1 9.8 Tf
+1 0 0 1 48 285.70000000000056 Tm
+(- Automated Suite & CI/CD \(tests/office.test.cjs, tests/comprehensive.test.cjs,) Tj
+/F1 9.8 Tf
+1 0 0 1 48 272.40000000000055 Tm
+(.github/workflows/release.yml\): Over 36 automated verification cases \(10 baseline + 27) Tj
+/F1 9.8 Tf
+1 0 0 1 48 259.10000000000053 Tm
+(comprehensive multi-assertion suites covering >50 distinct requirements including 3 end-to-end) Tj
+/F1 9.8 Tf
+1 0 0 1 48 245.80000000000052 Tm
+(SPA journeys, dual-replica races, CRDT convergence, property shrinking, and standalone checker) Tj
+/F1 9.8 Tf
+1 0 0 1 48 232.5000000000005 Tm
+(subprocesses\), plus Docker Compose observability \(NGINX, East/West, Relay, Press-1/2, Postgres) Tj
+/F1 9.8 Tf
+1 0 0 1 48 219.2000000000005 Tm
+(17, Redis 7, Prometheus alerts, Grafana\) and digest-pinned rollback in ops/release.sh.) Tj
+/F1 8.5 Tf
+1 0 0 1 48 28 Tm
+(POSTMARK: The Letter Nobody Wrote | CS-301L Final Exam Report | Roll No: 241900 | Page 2 of 2) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000222 00000 n 
+0000000285 00000 n 
+0000006447 00000 n 
+0000006593 00000 n 
+0000011845 00000 n 
+0000011991 00000 n 
+trailer
+<< /Size 10 /Root 9 0 R >>
+startxref
+12040
+%%EOF

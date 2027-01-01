@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "charterTitle": "The charter of Paper Quay",
+  "charterRevisionHash": "fdc943d9c35a8254",
+  "permits": [],
+  "registerBits": "10000010",
+  "registerLetters": [
+    "BELL",
+    "VOID"
+  ],
+  "claimType": "grounded",
+  "supports": {
+    "BELL": {
+      "found": true,
+      "letter": "BELL",
+      "statement": "Minimum support of cardinality 1 derives 'BELL' from empty mail.",
+      "ruleIds": [
+        "R1"
+      ],
+      "cardinality": 1,
+      "derivation": [
+        {
+          "round": 1,
+          "added": [
+            {
+              "letter": "BELL",
+              "ruleIds": [
+                "R1"
+              ]
+            }
+          ]
+        }
+      ],
+      "optimalityEvidence": {
+        "survivingPoolIds": [
+          "R1",
+          "R7"
+        ],
+        "checkedSmallerCardinalities": 0,
+        "smallerSubsetsTested": 0,
+        "noSmallerSupportSucceeds": true
+      }
+    },
+    "VOID": {
+      "found": true,
+      "letter": "VOID",
+      "statement": "Minimum support of cardinality 1 derives 'VOID' from empty mail.",
+      "ruleIds": [
+        "R7"
+      ],
+      "cardinality": 1,
+      "derivation": [
+        {
+          "round": 1,
+          "added": [
+            {
+              "letter": "VOID",
+              "ruleIds": [
+                "R7"
+              ]
+            }
+          ]
+        }
+      ],
+      "optimalityEvidence": {
+        "survivingPoolIds": [
+          "R1",
+          "R7"
+        ],
+        "checkedSmallerCardinalities": 0,
+        "smallerSubsetsTested": 0,
+        "noSmallerSupportSucceeds": true
+      }
+    }
+  }
+}

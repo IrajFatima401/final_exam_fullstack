@@ -1,0 +1,272 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Postmark — Office of Tomorrow Tribunal API",
+    "version": "1.1.0",
+    "description": "Versioned OpenAPI contract for Charter interpretation, multi-desk public hearings, Observed-Remove Set margin notes, transactional outbox bulletins, fenced resumable permit search jobs, and live judicial appeals."
+  },
+  "servers": [
+    { "url": "http://127.0.0.1:3000", "description": "Local single-process SQL.js console" },
+    { "url": "http://127.0.0.1:8080", "description": "NGINX dual-replica network deployment" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "DiagnosticError": {
+        "type": "object",
+        "required": ["statusCode", "message", "requestId", "instance"],
+        "properties": {
+          "statusCode": { "type": "integer", "enum": [400, 401, 403, 409, 429] },
+          "message": { "type": "string" },
+          "diagnostics": { "type": "array", "items": { "type": "object" } },
+          "requestId": { "type": "string" },
+          "instance": { "type": "string" },
+          "traceId": { "type": "string" }
+        }
+      },
+      "HearingCommand": {
+        "type": "object",
+        "required": ["key", "version", "action"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,80}$" },
+          "version": { "type": "integer", "minimum": 0 },
+          "action": { "type": "string", "enum": ["open", "deliver", "seal", "publish"] },
+          "start": { "type": "integer", "minimum": 0 },
+          "letter": { "type": "string" },
+          "permits": { "type": "array", "items": { "type": "string" }, "maxItems": 8 },
+          "adverse": { "type": "boolean" },
+          "finding": { "type": "string", "maxLength": 240 }
+        }
+      },
+      "MarginNoteOp": {
+        "type": "object",
+        "required": ["tag", "version", "text", "op", "seen"],
+        "additionalProperties": false,
+        "properties": {
+          "tag": { "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,64}$" },
+          "opId": { "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,64}$" },
+          "version": { "type": "integer", "minimum": 0 },
+          "text": { "type": "string", "minLength": 1, "maxLength": 90 },
+          "op": { "type": "string", "enum": ["add", "remove"] },
+          "seen": { "type": "array", "items": { "type": "string" }, "maxItems": 256 }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Process & database readiness probe",
+        "responses": { "200": { "description": "Healthy instance" } }
+      }
+    },
+    "/login": {
+      "post": {
+        "summary": "Authenticate clerk, inspector, or judge and create shared session record",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "password"],
+                "properties": {
+                  "name": { "type": "string", "enum": ["clerk", "inspector", "judge"] },
+                  "password": { "type": "string", "minLength": 8, "maxLength": 120 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Short-lived access JWT + rotatable refreshToken" },
+          "401": { "description": "Invalid credentials" }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "summary": "Rotate refresh token and issue new short-lived access JWT",
+        "responses": {
+          "200": { "description": "Rotated token pair" },
+          "401": { "description": "Expired, signed-out, or concurrently rotated token" }
+        }
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Revoke shared session across all stateless API replicas",
+        "responses": { "200": { "description": "Session revoked" } }
+      }
+    },
+    "/api/charter": {
+      "get": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Read active or pinned historical charter revision",
+        "parameters": [
+          { "name": "revision", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Charter document with revisionHash" } }
+      },
+      "post": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Validate and commit a new charter revision (retaining exact rawInput)",
+        "responses": {
+          "201": { "description": "Charter revision accepted" },
+          "400": { "description": "Structured rule/column diagnostics; active charter unchanged" }
+        }
+      }
+    },
+    "/api/hearing/{id}": {
+      "parameters": [
+        { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "pattern": "^[a-z0-9-]{1,40}$" } }
+      ],
+      "get": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Read live register state or reconstruct historical decision view (?at=version)",
+        "parameters": [
+          { "name": "at", "in": "query", "schema": { "type": "integer", "minimum": 0 } }
+        ],
+        "responses": { "200": { "description": "Hearing state view and authorship report" } }
+      },
+      "post": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Apply role-authorised transactional decision (open, deliver, seal, publish)",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HearingCommand" } } }
+        },
+        "responses": {
+          "201": { "description": "Committed decision view or idempotent original receipt" },
+          "400": { "description": "Invalid input or illegal delivery" },
+          "401": { "description": "Invalid or expired session" },
+          "403": { "description": "Insufficient desk authority" },
+          "409": { "description": "Observed version conflict, unavailable transition, or occupied client key" }
+        }
+      }
+    },
+    "/api/hearing/{id}/events": {
+      "get": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Ordered committed decision journal",
+        "responses": { "200": { "description": "Array of committed Decision rows" } }
+      }
+    },
+    "/api/hearing/{id}/feed": {
+      "get": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Server-Sent Events stream of monotonically increasing decisions",
+        "parameters": [
+          { "name": "after", "in": "query", "schema": { "type": "integer", "default": 0 } }
+        ],
+        "responses": { "200": { "description": "text/event-stream" } }
+      }
+    },
+    "/api/hearing/{id}/notes": {
+      "get": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Read merged Observed-Remove Set margin annotations",
+        "responses": { "200": { "description": "Visible merged labels, contributors, and raw rows" } }
+      },
+      "post": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Submit idempotent OR-Set add or remove operation",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MarginNoteOp" } } }
+        },
+        "responses": {
+          "201": { "description": "Merged OR-Set state" },
+          "409": { "description": "Operation identity reused for different payload or actor" }
+        }
+      }
+    },
+    "/api/hearing/{id}/analysis": {
+      "get": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Exhaustive fixed/grounded catalogue, dependency SCCs, and state graphs",
+        "parameters": [
+          { "name": "permits", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Charter analysis report" } }
+      }
+    },
+    "/api/hearing/{id}/check": {
+      "post": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Inspect register word, minimum support, unfounded set, and claim certificate",
+        "responses": { "201": { "description": "Register evaluation and proof certificate" } }
+      }
+    },
+    "/api/hearing/{id}/plan": {
+      "get": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Mayor's Sealed Pouch optimal permits under single-permit loss",
+        "parameters": [
+          { "name": "full", "in": "query", "schema": { "type": "boolean" } }
+        ],
+        "responses": { "200": { "description": "Winning permit set, competitor bounds, and no-loss comparison" } }
+      }
+    },
+    "/api/hearing/{id}/bulletins": {
+      "get": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Contiguous public bulletin edition prefix and unresolved gap indicator",
+        "responses": { "200": { "description": "Contiguous prefix, highestStoredVersion, highestContiguousVersion, oldestUnresolvedGap" } }
+      }
+    },
+    "/api/hearing/{id}/reconcile": {
+      "post": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Reconcile and optionally rebuild bulletins from durable decision journal",
+        "responses": { "201": { "description": "Reconciliation report" } }
+      }
+    },
+    "/api/hearing/{id}/ruling": {
+      "get": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Printable <=150-word judicial ruling citing decision versions and register words",
+        "responses": { "200": { "description": "Ruling text and word count" } }
+      }
+    },
+    "/api/jobs/plan": {
+      "post": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Submit resumable permit synthesis job with lease fencing",
+        "responses": { "201": { "description": "Job identifier and statusUrl" } }
+      }
+    },
+    "/api/jobs/plan/{jobId}": {
+      "get": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Inspect resumable job status, fencing token, and partial/proved result",
+        "responses": { "200": { "description": "Permit job status" } }
+      }
+    },
+    "/api/jobs/plan/{jobId}/cancel": {
+      "post": {
+        "security": [{ "bearerAuth": [] }],
+        "summary": "Cancel running or queued job (409 if completion already won race)",
+        "responses": { "200": { "description": "Job cancelled" }, "409": { "description": "Job already completed" } }
+      }
+    },
+    "/api/appeals/predictions": {
+      "get": { "security": [{ "bearerAuth": [] }], "summary": "List appeal predictions", "responses": { "200": { "description": "Predictions" } } },
+      "post": { "security": [{ "bearerAuth": [] }], "summary": "Freeze immutable prediction prior to execution", "responses": { "201": { "description": "Frozen prediction" } } }
+    },
+    "/api/appeals/predictions/{predId}/evaluate": {
+      "post": { "security": [{ "bearerAuth": [] }], "summary": "Execute changed charter and locate first divergence or invariance proof", "responses": { "200": { "description": "Evaluation result" } } }
+    },
+    "/api/appeals/bundle/{hearingId}": {
+      "get": { "security": [{ "bearerAuth": [] }], "summary": "Export sanitized Examiner Appeal Bundle", "responses": { "200": { "description": "Sanitized JSON bundle" } } }
+    }
+  }
+}

@@ -1,10 +1,10 @@
-node_modules
-dist
-public
+/node_modules
+/dist
+/public
 *.sqlite*
 .env
 .git
 coverage
 *.log
 
-exports/
+/exports/

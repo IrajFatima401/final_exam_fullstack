@@ -1,0 +1,20 @@
+groups:
+  - name: postmark_tribunal_alerts
+    rules:
+      - alert: PostmarkReplicaUnavailable
+        expr: up{job="postmark"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Postmark API replica {{ $labels.instance }} is unreachable"
+          description: "Replica failed Prometheus scrape for >= 15 seconds during active service."
+
+      - alert: PostmarkPublicationStalled
+        expr: max(postmark_stream_oldest_pending_seconds) > 20 or max(postmark_stream_backlog) > 50
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Printing Press bulletin publication is stalled"
+          description: "Dispatch stream oldest pending entry exceeds 20s or backlog exceeds 50 decisions."

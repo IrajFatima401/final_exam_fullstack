@@ -1,0 +1,33 @@
+{
+  "releaseIdentifier": "postmark-tribunal-v1.1.0-241900",
+  "studentRollNumber": "241900",
+  "course": "CS-301L Full Stack Web Development Lab (Section 5B, Fall 2026)",
+  "repository": "https://github.com/IrajFatima401/final_exam_fullstack.git",
+  "evidenceLocations": {
+    "pdfExplanationReport": "Postmark_Explanation_Report_241900.pdf",
+    "requirementsAudit": "docs/REQUIREMENTS_AUDIT.md",
+    "engineeringRecordAndADRs": "docs/ENGINEERING_RECORD.md",
+    "measuredExperimentAnd10kQueryPlan": "docs/evidence/measured_experiment.json",
+    "examinerAppealBundleSample": "docs/evidence/appeal_bundle_sample.json",
+    "independentReaderChecker": "scripts/independent-checker.cjs",
+    "openApiContract": "ops/openapi.json",
+    "postmanCollection": "ops/Postmark.postman_collection.json",
+    "postgresFreshMigration": "ops/schema.sql",
+    "postgresPublishedUpgradeMigration": "ops/migrations/002_upgrade_existing_published_hearings.sql",
+    "prometheusAlerts": "ops/alerts.yml",
+    "grafanaDashboard": "ops/board.json",
+    "releaseWorkflow": ".github/workflows/release.yml",
+    "automatedTests": [
+      "tests/office.test.cjs",
+      "tests/comprehensive.test.cjs"
+    ],
+    "exhibitFixtures": [
+      "data/quay.json",
+      "data/mirror.json",
+      "data/morning.json",
+      "data/evening.json",
+      "data/exhibits/exhibit-a1-twice.json",
+      "data/exhibits/exhibit-a2-clerk.json"
+    ]
+  }
+}

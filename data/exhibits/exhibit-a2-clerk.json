@@ -1,0 +1,18 @@
+{
+  "title": "Exhibit A2 — The Clerk Who Never Finishes",
+  "letters": ["ACK", "CHARTER", "FERRY", "HOLD", "SEAL"],
+  "rules": [
+    "E1: CHARTER <- !HOLD",
+    "E2: SEAL <- CHARTER & !HOLD",
+    "E3: FERRY <- SEAL & !HOLD",
+    "E4: HOLD <- !CHARTER & !HOLD & !ACK",
+    "E5: ACK <- HOLD & !CHARTER"
+  ],
+  "starts": [[]],
+  "required": ["CHARTER", "FERRY", "SEAL"],
+  "forbidden": ["HOLD"],
+  "alarm": ["FERRY", "HOLD"],
+  "permits": [
+    { "id": "K1", "cost": 1, "cut": "E4" }
+  ]
+}
